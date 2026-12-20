@@ -61,7 +61,25 @@ html[lang=en] .heading small{display:none}
 .link .ic{width:17px;height:17px}
 .heading .link{margin-left:auto}
 .cards,.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2vw,32px)}
-.card{text-align:left;display:flex;flex-direction:column;position:relative}
+.task{display:flex;flex-direction:column;min-width:0;container-type:inline-size}
+.task-links{margin-top:auto;padding-top:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 10px}
+.task-links a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;line-height:1.35;text-align:center;font-size:14px;font-weight:650;border-radius:8px}
+.task-links .digest{color:white;background:var(--rust)}
+.task-links .digest:hover{background:#a3320c}
+.task-links .replay{border:1px solid #bbc1c2}
+.task-links .replay:hover{border-color:var(--rust)}
+.task-links :is(.rules,.unity){color:var(--muted);font-size:13px;font-weight:600}
+.task-links :is(.rules,.unity):hover{color:var(--rust);text-decoration:underline;text-underline-offset:4px}
+.task-links :is(.rules,.unity) .ic{width:17px;height:17px}
+@container (max-width:300px){
+ .task-links{gap:4px 6px}
+ .task-links a{font-size:13px;gap:5px}
+ .task-links :is(.rules,.unity){font-size:12px}
+}
+@container (max-width:255px){
+ .task-links :is(.rules,.unity){grid-column:1/-1;justify-content:flex-start;gap:8px;padding-left:10px;font-size:13px}
+}
+.card{width:100%;text-align:left;display:flex;flex-direction:column;position:relative}
 .art{background-image:url("tasks.webp");background-size:100% 300%;background-position:center var(--pos);aspect-ratio:2.02;width:100%;display:block;border-radius:15px;position:relative;overflow:hidden}
 .card .art{transition:transform .25s}
 .card:hover .art{transform:translateY(-4px)}

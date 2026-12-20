@@ -37,7 +37,17 @@ function language(english){
  $('.toggle').setAttribute('aria-label',tr('メニュー','Menu'));
  $('.close').setAttribute('aria-label',tr('閉じる','Close'));
  if(!$('#cards'))return;
- $('#cards').innerHTML=tasks.map((t,i)=>'<button class="card" aria-haspopup="dialog">'+art(i)+'<span class="num">TASK 0'+(i+1)+'</span><strong>'+t.title+icon('arrow')+'</strong><span class="desc">'+t.summary[en]+'</span></button>').join('');
+ $('#cards').innerHTML=tasks.map((t,i)=>`
+  <article class="task" aria-labelledby="name-${t.rule}">
+   <button class="card" type="button" aria-haspopup="dialog">
+    ${art(i)}<span class="num">TASK 0${i+1}</span>
+    <strong id="name-${t.rule}">${t.title}${icon('arrow')}</strong>
+    <span class="desc">${t.summary[en]}</span>
+   </button>
+   <div class="task-links">${resources(t).map(r=>`
+    <a class="${r.kind}" href="${r.url}" target="_blank" rel="noopener"
+       aria-label="${r.short} · ${t.title} · ${r.label}" title="${r.label}">${icon(r.symbol)}${r.short}</a>`).join('')}</div>
+  </article>`).join('');
  document.querySelectorAll('.card').forEach((el,i)=>el.onclick=()=>taskDetail(i));
 }
 function show(kicker,title,html,top=''){
@@ -45,14 +55,23 @@ function show(kicker,title,html,top=''){
  dialog.showModal();
  dialog.scrollTop=0;
 }
+function resources(t){
+ const intro=$('#'+t.rule+'-video');
+ return [
+  {kind:'digest',symbol:'play',url:intro?.href,short:tr('30秒動画','30s video'),
+   label:tr('30秒の競技紹介を見る（YouTube）','Watch the 30-second overview (in Japanese)')},
+  {kind:'replay',symbol:'screen',url:video(t),short:tr('配信全編','Full replay'),
+   label:tr('2026年の競技配信を見る（全編）','Watch the full 2026 competition')},
+  {kind:'rules',symbol:'book',url:'https://github.com/RoboCupAtHomeJP/AtHome2026/blob/main/rules/S-OPL/'+t.rule+'_ja.md',
+   short:tr('ルール・採点','Rules & scoring'),label:tr('2026年のルールと採点方法','2026 rules and scoring (Japanese)')},
+  {kind:'unity',symbol:'git',url:'https://github.com/RoboCupatHomeSim/'+t.repo+'-unity2',
+   short:'Unity (ROS 2)',label:tr('Unityプロジェクト（ROS 2版）','Unity project for ROS 2')}
+ ].filter(r=>r.url);
+}
 function taskDetail(i){
  const t=tasks[i];
- const intro=$('#'+t.rule+'-video');
  show('Task 0'+(i+1),t.title,'<p>'+t.detail[en]+'</p>'+
- (intro ? link(intro.href,tr('30秒の競技紹介を見る（YouTube）','Watch the 30-second overview (in Japanese)')) : '')+
- link(video(t),tr('2026年の競技配信を見る（全編）','Watch the full 2026 competition'))+
- link('https://github.com/RoboCupAtHomeJP/AtHome2026/blob/main/rules/S-OPL/'+t.rule+'_ja.md',tr('2026年のルールと採点方法','2026 rules and scoring (Japanese)'))+
- link('https://github.com/RoboCupatHomeSim/'+t.repo+'-unity2',tr('Unityプロジェクト（ROS 2版）','Unity project for ROS 2')),art(i))
+  resources(t).map(r=>link(r.url,r.label)).join(''),art(i))
 }
 if($('#videos'))$('#videos').onclick=()=>show('JapanOpen 2026',tr('競技配信アーカイブ','Competition videos'),tasks.map(t=>link(video(t),t.title+' · YouTube')).join(''));
 $('.close').onclick=()=>dialog.close();
