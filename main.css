@@ -77,6 +77,18 @@ h4{margin-top:25px}
 .scores li{padding:10px 0;border-top:1px solid #d9dcd9;font-weight:600;counter-increment:rank}
 .scores li:before{content:counter(rank,decimal-leading-zero);color:var(--rust);display:inline-block;width:42px;font-size:14px;font-variant-numeric:tabular-nums}
 .links{gap:26px;flex-wrap:wrap}
+
+.overviews{scroll-margin-top:16px}
+.overviews p{font-size:14px;margin-bottom:16px}
+.overviews a{display:grid;grid-template-columns:34% 1fr auto;gap:clamp(12px,1.5vw,22px);align-items:center;padding:14px 0;border-top:1px solid #d9dcd9}
+.overviews img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:50% 42%;border-radius:10px;display:block}
+.overviews strong,.overviews small{display:block;line-height:1.4}
+.overviews strong{font-size:clamp(16px,1.38vw,21px);letter-spacing:-.02em}
+.overviews small{font-size:14px;margin-top:5px;color:var(--muted)}
+.overviews .ic{color:var(--rust);width:30px;height:30px;transition:transform .2s}
+.overviews a:hover .ic{transform:scale(1.1)}
+@media(max-width:930px){.overviews a{gap:10px;grid-template-columns:31% 1fr auto}.overviews small{font-size:12px}.overviews .ic{width:24px;height:24px}}
+@media(max-width:370px){.overviews a{grid-template-columns:26% 1fr auto;gap:7px}.overviews strong{font-size:15px}}
 figure img{display:block;width:100%;height:auto;border-radius:16px}
 figcaption{font-size:12px;text-align:right;color:#60696e;margin-top:7px}
 figcaption a{text-decoration:underline}

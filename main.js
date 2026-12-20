@@ -47,7 +47,7 @@ function show(kicker,title,html,top=''){
 }
 function taskDetail(i){
  const t=tasks[i];
- const intro=t.rule==='hn' && $('#hn-video');
+ const intro=$('#'+t.rule+'-video');
  show('Task 0'+(i+1),t.title,'<p>'+t.detail[en]+'</p>'+
  (intro ? link(intro.href,tr('30秒の競技紹介を見る（YouTube）','Watch the 30-second overview (in Japanese)')) : '')+
  link(video(t),tr('2026年の競技配信を見る（全編）','Watch the full 2026 competition'))+
