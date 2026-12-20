@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RoboCup@Home Simulation | S-OPL</title>
+<link rel="stylesheet" href="main.css">
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="brand" viewBox="0 0 48 48"><path d="M3 21 22 5q2-2 4 0l19 16" stroke="#f25424" stroke-width="5.3" stroke-linecap="round" fill="none"/><rect x="6" y="21" width="36" height="22" rx="10" fill="currentColor"/><g fill="#fff"><rect x="15" y="27" width="4.6" height="9" rx="2.3"/><rect x="28.4" y="27" width="4.6" height="9" rx="2.3"/></g></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="ext" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6C8 3 5 4 2 4v15c3 0 6-1 10 2 4-3 7-2 10-2V4c-3 0-6-1-10 2v15"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></symbol>
+<symbol id="git" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .7a11.55 11.55 0 0 0-3.65 22.51c.58.1.79-.25.79-.56l-.02-2.17c-3.22.7-3.9-1.37-3.9-1.37-.53-1.33-1.28-1.68-1.28-1.68-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.72 1.27 3.38.97.11-.75.41-1.27.74-1.56-2.57-.29-5.28-1.28-5.28-5.72 0-1.27.46-2.3 1.2-3.12-.12-.29-.52-1.47.11-3.07 0 0 .98-.31 3.19 1.19a11.12 11.12 0 0 1 5.8 0c2.21-1.5 3.18-1.19 3.18-1.19.63 1.6.23 2.78.11 3.07a4.5 4.5 0 0 1 1.2 3.12c0 4.45-2.71 5.42-5.3 5.71.42.36.79 1.07.79 2.16l-.01 3.17c0 .31.21.67.79.56A11.55 11.55 0 0 0 12 .7Z"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M2 7h20M2 17h20"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M10 8v8l6-4Z" fill="currentColor" stroke="none"/></symbol>
+</svg>
+<header><div class="wrap bar">
+<a class="identity" href="#top"><svg aria-hidden="true"><use href="#brand"/></svg><span>RoboCup@Home<small>Simulation</small></span></a>
+<nav id="nav">
+<a href="#about" data-en="About">競技概要</a>
+<a href="#tasks" data-en="Tasks">タスク</a>
+<a href="#events" data-en="Events">大会情報</a>
+<a href="#start" data-en="Get started">参加ガイド</a>
+<a href="#textbook" data-en="Textbook">教科書</a>
+</nav>
+<div class="tools">
+<div class="languages"><svg class="ic"><use href="#globe"/></svg><button lang="ja" id="ja" aria-pressed="true" aria-label="日本語">JA</button><span>/</span><button lang="en" id="en" aria-pressed="false" aria-label="English">EN</button></div>
+<a class="git" href="https://github.com/RoboCupatHomeSim" aria-label="GitHub"><svg class="ic"><use href="#git"/></svg><span>GitHub</span><svg class="ic"><use href="#ext"/></svg></a>
+<button class="toggle" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg class="ic"><use href="#menu"/></svg></button>
+</div></div></header>
+<main>
+<section class="hero" id="about">
+<div class="wrap stage">
+<div class="intro">
+<div class="overline">Simulation Open Platform League</div>
+<h1>RoboCup@Home<br><span>Simulation</span></h1>
+<p data-en="Build a robot that understands people. In a virtual home powered by SIGVerse, teams test how well robots follow requests, read gestures and guide people through everyday tasks.">人の言葉やしぐさを理解し、暮らしを支えるロボットへ。<br>SIGVerseが再現する仮想の家で、人とロボットの<br class="wide">協働に挑む競技会です。</p>
+<div class="actions"><a class="btn hot" href="#start"><span data-en="Get started">参加ガイド</span><svg class="ic"><use href="#arrow"/></svg></a>
+<a class="btn" href="#textbook"><svg class="ic"><use href="#book"/></svg><span data-en="Read the textbook">教科書を読む</span></a></div>
+</div>
+<div class="scene"><img src="home.webp" width="1536" height="1024" fetchpriority="high" alt="VRヘッドセットを着けた人が指さす青いカップにロボットが手を伸ばす、仮想の部屋のイラスト" data-english-alt="Illustration of a robot reaching for a blue cup as a VR participant points to it."></div>
+</div>
+</section>
+<div class="news"><a class="wrap" href="#events"><strong>News</strong><time datetime="2026-04-27">2026.04.27</time><span data-en="RoboCup JapanOpen 2026 results and competition videos">ロボカップジャパンオープン2026の競技結果・配信アーカイブ</span><svg class="ic"><use href="#arrow"/></svg></a></div>
+<section class="wrap block" id="tasks">
+<div class="heading"><h2 data-en="Competition tasks">競技タスク</h2><small>Tasks</small><a class="link" href="https://github.com/RoboCupAtHomeJP/AtHome2026#s-opl"><span data-en="2026 rules">2026年版ルール</span><svg class="ic"><use href="#ext"/></svg></a></div>
+<div class="cards" id="cards"></div>
+</section>
+<section id="events" class="tint"><div class="wrap block split">
+<div><div class="heading"><h2 data-en="Competition archive">大会情報</h2><small>Events</small></div>
+<h3>RoboCup JapanOpen 2026</h3>
+<p data-en="April 24–27, 2026  ·  Shiga Daihatsu Arena, Japan">2026年4月24日〜27日　滋賀ダイハツアリーナ</p>
+<h4 data-en="S-OPL standings">S-OPL 本競技の結果</h4>
+<ol class="scores"><li>eR@sers</li><li>Hibikino-Musashi@Home</li><li>Try@ngulars</li></ol>
+<div class="links"><a class="link" href="https://sites.google.com/view/robocup-athome-sim/japanopen-2026"><span data-en="Event report">大会記録</span><svg class="ic"><use href="#ext"/></svg></a>
+<button class="link" id="videos"><svg class="ic"><use href="#play"/></svg><span data-en="Watch all three tasks">3競技の配信を見る</span></button></div>
+</div>
+<figure><img src="human-navigation.webp" width="2048" height="1536" loading="lazy" alt="Human Navigationの会場でVRヘッドセットを着け、コントローラーを手にする参加者たち" data-english-alt="Participants wearing VR headsets and holding controllers during Human Navigation"><figcaption>Human Navigation · JapanOpen 2026</figcaption></figure>
+</div></section>
+<section class="wrap block" id="start"><div class="heading"><h2 data-en="Get started">参加ガイド</h2><small>Get started</small></div>
+<div class="steps">
+<article><b>01</b><h3 data-en="Explore the rules">競技を選ぶ</h3><p data-en="Start with the 2026 tasks and scoring. Check the next event's call for participation before registering.">2026年大会のルールで課題と採点方法を確認しましょう。次回の参加条件は募集要項の公開後にご確認ください。</p><a class="link" href="https://github.com/RoboCupAtHomeJP/AtHome2026/blob/main/rules/S-OPL/gr_ja.md"><span data-en="2026 rules (Japanese)">2026年大会の競技規則</span><svg class="ic"><use href="#ext"/></svg></a></article>
+<article><b>02</b><h3 data-en="Set up ROS 2">開発環境を整える</h3><p data-en="Use Windows 11 and Unity 6 for simulation, and Ubuntu 22.04 with ROS 2 Humble for robot control. Follow the ROS 2 guide below.">シミュレーションにはWindows 11とUnity 6、制御にはUbuntu 22.04とROS 2 Humbleを使います。下記のROS 2版手順を参照してください。</p><a class="link" href="https://github.com/RoboCupatHomeSim/overview/blob/master/Environment.md"><span data-en="Environment guide">ROS 2版の環境構築</span><svg class="ic"><use href="#ext"/></svg></a></article>
+<article><b>03</b><h3 data-en="Run the examples">サンプルを動かす</h3><p data-en="Try a sample controller with the ROS 2 interfaces. Each task above links to its Unity project.">ROS 2のサンプルを使ってメッセージの送受信を試しましょう。各競技のUnityプロジェクトはタスク詳細から開けます。</p><a class="link" href="https://github.com/RoboCupatHomeSim/ros2-competition-msgs"><span data-en="View sample code">サンプルコードを見る</span><svg class="ic"><use href="#ext"/></svg></a></article>
+</div></section>
+<section id="textbook" class="wrap book"><div class="cover" aria-hidden="true"><div>RoboCup@Home<br>Simulation<svg><use href="#brand"/></svg><small>FIELD GUIDE　 /　 S-OPL</small></div></div>
+<div><div class="overline">Online Textbook</div><h2 data-en="A first lesson in robot guidance">人を案内するロボットをつくる</h2>
+<p data-en="The textbook is in development. Try a short sample lesson on choosing clear instructions in Human Navigation.">教科書は現在執筆中です。導入のサンプルでは、Human Navigationを題材に、聞き手に伝わる指示の出し方を考えます。</p>
+<button class="btn hot" id="lesson"><svg class="ic"><use href="#book"/></svg><span data-en="Try the sample lesson">導入サンプルを読む</span></button></div></section>
+</main>
+<footer><div class="wrap"><a class="identity" href="#top"><svg><use href="#brand"/></svg><span>RoboCup@Home<small>Simulation</small></span></a><a href="mailto:robocup.at.home.simulation@gmail.com" data-en="Contact">お問い合わせ</a><a href="https://github.com/RoboCupatHomeSim">GitHub ↗</a><a href="#top" data-en="Top ↑">ページ上部へ ↑</a></div></footer>
+<dialog aria-labelledby="dtitle"><button class="close" aria-label="Close"><svg class="ic"><use href="#cross"/></svg></button><div id="content"></div></dialog>
+<script src="main.js"></script></body></html>
