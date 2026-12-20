@@ -47,8 +47,10 @@ function show(kicker,title,html,top=''){
 }
 function taskDetail(i){
  const t=tasks[i];
+ const intro=t.rule==='hn' && $('#hn-video');
  show('Task 0'+(i+1),t.title,'<p>'+t.detail[en]+'</p>'+
- link(video(t),tr('2026年の競技配信を見る','Watch the 2026 competition'))+
+ (intro ? link(intro.href,tr('30秒の競技紹介を見る（YouTube）','Watch the 30-second overview (in Japanese)')) : '')+
+ link(video(t),tr('2026年の競技配信を見る（全編）','Watch the full 2026 competition'))+
  link('https://github.com/RoboCupAtHomeJP/AtHome2026/blob/main/rules/S-OPL/'+t.rule+'_ja.md',tr('2026年のルールと採点方法','2026 rules and scoring (Japanese)'))+
  link('https://github.com/RoboCupatHomeSim/'+t.repo+'-unity2',tr('Unityプロジェクト（ROS 2版）','Unity project for ROS 2')),art(i))
 }
