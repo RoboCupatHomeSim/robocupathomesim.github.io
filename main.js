@@ -21,6 +21,14 @@ const bilingual=[...document.querySelectorAll('[data-en]')].map(el=>[el,el.inner
 const pictures=[...document.querySelectorAll('[data-english-alt]')].map(el=>[el,el.alt,el.dataset.englishAlt]);
 function language(english){
  en=+english;
+ const url=new URL(location.href);
+ if(en)url.searchParams.set('lang','en');else url.searchParams.delete('lang');
+ if(url.href!==location.href)try{history.replaceState(null,"",url)}catch(e){}
+ document.querySelectorAll('a[href*="index.html"]').forEach(a=>{
+ const href=a.getAttribute('href').replace('?lang=en','');
+ a.setAttribute('href',en?href.replace('index.html','index.html?lang=en'):href)
+ });
+
  document.documentElement.lang=en?'en':'ja';
  bilingual.forEach(([el,j,e])=>el.innerHTML=tr(j,e));
  pictures.forEach(([el,j,e])=>el.alt=tr(j,e));
@@ -28,6 +36,7 @@ function language(english){
  $('#en').setAttribute('aria-pressed',!!en);
  $('.toggle').setAttribute('aria-label',tr('メニュー','Menu'));
  $('.close').setAttribute('aria-label',tr('閉じる','Close'));
+ if(!$('#cards'))return;
  $('#cards').innerHTML=tasks.map((t,i)=>'<button class="card" aria-haspopup="dialog">'+art(i)+'<span class="num">TASK 0'+(i+1)+'</span><strong>'+t.title+icon('arrow')+'</strong><span class="desc">'+t.summary[en]+'</span></button>').join('');
  document.querySelectorAll('.card').forEach((el,i)=>el.onclick=()=>taskDetail(i));
 }
@@ -43,7 +52,7 @@ function taskDetail(i){
  link('https://github.com/RoboCupAtHomeJP/AtHome2026/blob/main/rules/S-OPL/'+t.rule+'_ja.md',tr('2026年のルールと採点方法','2026 rules and scoring (Japanese)'))+
  link('https://github.com/RoboCupatHomeSim/'+t.repo+'-unity2',tr('Unityプロジェクト（ROS 2版）','Unity project for ROS 2')),art(i))
 }
-$('#videos').onclick=()=>show('JapanOpen 2026',tr('競技配信アーカイブ','Competition videos'),tasks.map(t=>link(video(t),t.title+' · YouTube')).join(''));
+if($('#videos'))$('#videos').onclick=()=>show('JapanOpen 2026',tr('競技配信アーカイブ','Competition videos'),tasks.map(t=>link(video(t),t.title+' · YouTube')).join(''));
 $('.close').onclick=()=>dialog.close();
 dialog.onclick=e=>{if(e.target===dialog){const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom) dialog.close()}};
 $('#ja').onclick=()=>language(false);
@@ -58,10 +67,22 @@ document.addEventListener('click',e=>{if(nav.classList.contains('open')&&!toggle
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){menu(false);toggle.focus()}});
 const anchors=[...nav.querySelectorAll('a')];
 function highlight(){
- const active=window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2?anchors[4]:anchors.filter(a=>$(a.hash).getBoundingClientRect().top<=115).pop();
+ const active=window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2?anchors.at(-1):anchors.filter(a=>a.hash && $(a.hash).getBoundingClientRect().top<=115).pop();
  anchors.forEach(a=>a.classList.toggle('active',a===active));
 }
 document.querySelectorAll('a[href^="https:"]').forEach(a=>{a.target='_blank';a.rel='noopener'});
-window.addEventListener('scroll',highlight,{passive:true});
-language(false);
-highlight();
+if($('#about')){
+ window.addEventListener('scroll',highlight,{passive:true});
+ highlight();
+}
+language(new URLSearchParams(location.search).get('lang')==='en');
+window.addEventListener('pageshow',()=>language(new URLSearchParams(location.search).get('lang')==='en'));
+document.querySelectorAll('details.edition').forEach(d=>d.addEventListener('toggle',()=>{
+ if(!d.open)return;
+ document.querySelectorAll('details.edition[open]').forEach(other=>{if(other!==d)other.open=false});
+ requestAnimationFrame(()=>{if(d.getBoundingClientRect().top<80)d.scrollIntoView({block:'start'})});
+}));
+const jumpToYear=()=>{let el=document.getElementById(location.hash.slice(1));if(el?.matches('details.edition'))el.open=true};
+jumpToYear();
+window.addEventListener('hashchange',jumpToYear);
+

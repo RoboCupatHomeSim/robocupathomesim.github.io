@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RoboCup@Home Simulation | S-OPL</title>
 <link rel="stylesheet" href="main.css">
-</head>
+<link rel="stylesheet" href="archive.css"></head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
 <symbol id="brand" viewBox="0 0 48 48"><path d="M3 21 22 5q2-2 4 0l19 16" stroke="#f25424" stroke-width="5.3" stroke-linecap="round" fill="none"/><rect x="6" y="21" width="36" height="22" rx="10" fill="currentColor"/><g fill="#fff"><rect x="15" y="27" width="4.6" height="9" rx="2.3"/><rect x="28.4" y="27" width="4.6" height="9" rx="2.3"/></g></symbol>
@@ -17,6 +17,8 @@
 <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
 <symbol id="menu" viewBox="0 0 24 24"><path d="M2 7h20M2 17h20"/></symbol>
 <symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M10 8v8l6-4Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="cup" viewBox="0 0 24 24"><path d="M6 3h12v6a6 6 0 0 1-12 0ZM6 5H2q0 7 5 7m11-7h4q0 7-5 7M12 15v5m-5 1h10"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
 </svg>
 <header><div class="wrap bar">
 <a class="identity" href="#top"><svg aria-hidden="true"><use href="#brand"/></svg><span>RoboCup@Home<small>Simulation</small></span></a>
@@ -24,6 +26,7 @@
 <a href="#about" data-en="About">競技概要</a>
 <a href="#tasks" data-en="Tasks">タスク</a>
 <a href="#events" data-en="Events">大会情報</a>
+<a href="archive/index.html" data-en="Archive">大会記録</a>
 <a href="#start" data-en="Get started">参加ガイド</a>
 <a href="#textbook" data-en="Textbook">教科書</a>
 </nav>
@@ -51,13 +54,13 @@
 <div class="cards" id="cards"></div>
 </section>
 <section id="events" class="tint"><div class="wrap block split">
-<div><div class="heading"><h2 data-en="Competition archive">大会情報</h2><small>Events</small></div>
+<div><div class="heading"><h2 data-en="Events">大会情報</h2><small>Events</small></div>
 <h3>RoboCup JapanOpen 2026</h3>
 <p data-en="April 24–27, 2026  ·  Shiga Daihatsu Arena, Japan">2026年4月24日〜27日　滋賀ダイハツアリーナ</p>
 <h4 data-en="S-OPL standings">S-OPL 本競技の結果</h4>
 <ol class="scores"><li>eR@sers</li><li>Hibikino-Musashi@Home</li><li>Try@ngulars</li></ol>
-<div class="links"><a class="link" href="https://sites.google.com/view/robocup-athome-sim/japanopen-2026"><span data-en="Event report">大会記録</span><svg class="ic"><use href="#ext"/></svg></a>
-<button class="link" id="videos"><svg class="ic"><use href="#play"/></svg><span data-en="Watch all three tasks">3競技の配信を見る</span></button></div>
+<div class="links"><a class="link" href="archive/2026/index.html"><span data-en="Event report">大会記録</span><svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></a>
+<button class="link" id="videos"><svg class="ic"><use href="#play"/></svg><span data-en="Watch all three tasks">3競技の配信を見る</span></button></div><a class="btn all-years" href="archive/index.html"><span data-en="All competitions">過去の大会一覧</span><svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></a>
 </div>
 <figure><img src="human-navigation.webp" width="2048" height="1536" loading="lazy" alt="Human Navigationの会場でVRヘッドセットを着け、コントローラーを手にする参加者たち" data-english-alt="Participants wearing VR headsets and holding controllers during Human Navigation"><figcaption>Human Navigation · JapanOpen 2026</figcaption></figure>
 </div></section>
@@ -74,4 +77,4 @@
 </main>
 <footer><div class="wrap"><a class="identity" href="#top"><svg><use href="#brand"/></svg><span>RoboCup@Home<small>Simulation</small></span></a><a href="mailto:robocup.at.home.simulation@gmail.com" data-en="Contact">お問い合わせ</a><a href="https://github.com/RoboCupatHomeSim">GitHub ↗</a><a href="#top" data-en="Top ↑">ページ上部へ ↑</a></div></footer>
 <dialog aria-labelledby="dtitle"><button class="close" aria-label="Close"><svg class="ic"><use href="#cross"/></svg></button><div id="content"></div></dialog>
-<script src="main.js?v=20261220"></script></body></html>
+<script src="main.js?v=20261220-archive"></script></body></html>
