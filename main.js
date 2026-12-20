@@ -43,15 +43,6 @@ function taskDetail(i){
  link('https://github.com/RoboCupAtHomeJP/AtHome2026/blob/main/rules/S-OPL/'+t.rule+'_ja.md',tr('2026年のルールと採点方法','2026 rules and scoring (Japanese)'))+
  link('https://github.com/RoboCupatHomeSim/'+t.repo+'-unity2',tr('Unityプロジェクト（ROS 2版）','Unity project for ROS 2')),art(i))
 }
-$('#lesson').onclick=()=>{
- show('Sample lesson',tr('どちらの「右」でしょう？','Whose right is it?'),'<p>'+tr('あなたは人を案内するロボットです。聞き手はあなたの正面に立ち、こちらを向いています。目標の本棚はあなたから見て右、聞き手から見て左にあります。どう伝えますか。','You are a robot facing the person you are guiding. The bookcase is on your right and on their left. What do you say?')+'</p>'+
- [tr('右側の本棚に進んでください。','Walk to the bookcase on the right.'),tr('あなたの左にある本棚に進んでください。','Walk to the bookcase on your left.')].map(label=>'<button class="answer" aria-pressed="false">'+label+'</button>').join('')+'<p role="status" id="feedback"></p>');
- const answers=[...dialog.querySelectorAll('.answer')];
- answers.forEach((b,i)=>b.onclick=()=>{
- answers.forEach(a=>a.setAttribute('aria-pressed',a===b));
- $('#feedback').textContent=i?tr('「あなたの左」と言えば、誰の視点かが明確です。相手が振り向いたら、左右の代わりに「窓の横」などの目印も使えます。','“On your left” makes the frame of reference explicit. If the listener turns, a fixed landmark such as “next to the window” can help.'):tr('ロボットから見ると右ですが、相手から見ると逆です。誰にとっての右かを明示して、もう一度試してみましょう。','It is on your right, but the listener faces the other way. Try naming the listener’s perspective explicitly.');
- });
-};
 $('#videos').onclick=()=>show('JapanOpen 2026',tr('競技配信アーカイブ','Competition videos'),tasks.map(t=>link(video(t),t.title+' · YouTube')).join(''));
 $('.close').onclick=()=>dialog.close();
 dialog.onclick=e=>{if(e.target===dialog){const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom) dialog.close()}};
